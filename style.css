@@ -1,0 +1,212 @@
+body {
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+    color: white;
+    font-family: Arial, sans-serif;
+}
+}
+
+h1 {
+    color: #00e5ff;
+    font-size: 40px;
+}
+
+.container {
+    background: #1d293b;
+    width: 80%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+input, textarea {
+    width: 90%;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 6px;
+}
+
+#passage {
+    background: #29384d;
+    padding: 20px;
+    line-height: 1.8;
+}
+
+#timer {
+    color: #00e5ff;
+    font-size: 35px;
+}
+
+button {
+    background: #00bcd4;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+/* Leaderboard Design */
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-top: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    text-align: center;
+}
+
+th {
+    background: #292b7c;
+    color: white;
+    padding: 12px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f1f1f1;
+}
+
+/* Top 3 Rankings */
+
+#leaderboard tr:nth-child(1) {
+    background: #fff1a8;
+    font-weight: bold;
+}
+
+#leaderboard tr:nth-child(2) {
+    background: #e5e7eb;
+    font-weight: bold;
+}
+
+#leaderboard tr:nth-child(3) {
+    background: #f5d0b5;
+    font-weight: bold;
+}
+
+.admin-panel {
+    background: #f4f4f4;
+    padding: 20px;
+    margin-top: 30px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.admin-box {
+    display: inline-block;
+    background: white;
+    padding: 15px 25px;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ccc;
+}
+
+.admin-box p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #292b7c;
+}
+
+.login-box {
+    width: 300px;
+    margin: 30px auto;
+    padding: 25px;
+    background: white;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ccc;
+}
+
+.login-box input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.login-box button {
+    padding: 10px 25px;
+    background: #292b7c;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#loginMessage {
+    color: red;
+}
+
+.admin-panel button {
+    background: #d62828;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.admin-panel button:hover {
+    background: #a4161a;
+} 
+
+h2 {
+    color: #ffcc00;
+}
+
+.admin-music {
+    background: white;
+    color: #292b7c;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #00000030;
+}
+
+.admin-music label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.admin-music input {
+    margin: 8px 0;
+    width: 100%;
+}
+
+.admin-music select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+}
+
+.admin-music button {
+    background: #292b7c;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    margin: 5px;
+    cursor: pointer;
+}

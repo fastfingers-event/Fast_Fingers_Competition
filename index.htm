@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fast Fingers Competition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>FAST FINGERS</h1>
+    <h2>The Ultimate Typing Battle</h2>
+
+    <div class="container">
+        <label>Participant Name</label>
+        <input type="text" id="participant"
+               placeholder="Enter your name">
+
+        <label>Participant ID</label>
+        <input type="text" id="participantID"
+               placeholder="Enter ID">
+
+        <label>Select Round</label>
+        <select id="round">
+            <option value="Qualifier">Qualifier Round</option>
+            <option value="Semi-Final">Semi-Final</option>
+            <option value="Final">Final Round</option>
+        </select>
+
+        <label>Select Passage</label>
+        <select id="passageSelect">
+            <option value="0">Passage 1</option>
+            <option value="1">Passage 2</option>
+            <option value="2">Passage 3</option>
+        </select>
+
+        <p id="passage"></p>
+
+        <h2 id="timer">02:00</h2>
+
+
+        <audio id="backgroundMusic" loop>
+        <source src="Music/background.mp3" type="audio/mpeg">
+        </audio>
+
+        <button onclick="playMusic()">Play Music</button>
+        <button onclick="pauseMusic()">Pause Music</button>
+
+
+        <button id="startBtn" onclick="startTest()">
+            Start Competition
+        </button>
+
+        <button onclick="finishTest()">
+            Finish Test
+        </button>
+
+        <textarea id="typingArea"
+            placeholder="Start typing here..."
+            disabled></textarea>
+
+        <h3 id="speed">WPM: 0</h3>
+        <h3 id="accuracy">Accuracy: 0%</h3>
+
+        <button onclick="exportResults()">
+            Export Results
+        </button>
+
+        <button onclick="nextParticipant()">
+            Next Participant
+        </button>
+
+    <h2>🏆 Leaderboard</h2>
+
+    <table border="1" width="100%" cellpadding="10">
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Participant</th>
+                <th>Participant ID</th>
+                <th>WPM</th>
+                <th>Accuracy</th>
+            </tr>
+        </thead>
+
+        <tbody id="leaderboard">
+        </tbody>
+    </table>
+
+
+    
+<!-- Admin Login -->
+<div class="admin-panel" id="loginBox">
+
+    <h2>Admin Login</h2>
+
+    <input type="text" id="adminUsername"
+           placeholder="Enter Username">
+
+    <input type="password" id="adminPassword"
+           placeholder="Enter Password">
+
+    <button onclick="adminLogin()">Login</button>
+
+    <p id="loginMessage"></p>
+</div>
+
+<!-- Admin Panel -->
+<div class="admin-panel" id="adminPanel" style="display:none;">
+
+    <h2>Admin Panel</h2>
+
+    <div class="admin-box">
+        <h3>Total Participants</h3>
+        <p id="totalParticipants">0</p>
+    </div>
+
+    <div class="admin-box">
+        <h3>Highest WPM</h3>
+        <p id="highestWPM">0</p>
+    </div>
+
+    <button onclick="clearResults()">
+        Clear All Results
+    </button>
+
+    <!-- Admin Music Control -->
+    <div class="admin-music">
+
+        <h2>🎵 Admin Music Control</h2>
+
+        <h3>Upload 5 Songs</h3>
+
+        <label>Song 1</label>
+        <input type="file" accept="audio/*"
+               onchange="loadAdminSong(1, this)">
+
+        <label>Song 2</label>
+        <input type="file" accept="audio/*"
+               onchange="loadAdminSong(2, this)">
+
+        <label>Song 3</label>
+        <input type="file" accept="audio/*"
+               onchange="loadAdminSong(3, this)">
+
+        <label>Song 4</label>
+        <input type="file" accept="audio/*"
+               onchange="loadAdminSong(4, this)">
+
+        <label>Song 5</label>
+        <input type="file" accept="audio/*"
+               onchange="loadAdminSong(5, this)">
+
+        <hr>
+
+        <h3>Play Any Song in Any Round</h3>
+
+        <select id="adminSongSelect">
+            <option value="1">Song 1</option>
+            <option value="2">Song 2</option>
+            <option value="3">Song 3</option>
+            <option value="4">Song 4</option>
+            <option value="5">Song 5</option>
+        </select>
+
+        <button onclick="playAdminSong()">▶ Play</button>
+        <button onclick="pauseAdminSong()">⏸ Pause</button>
+        <button onclick="stopAdminSong()">⏹ Stop</button>
+
+        <p id="adminMusicStatus">No song selected</p>
+
+        <audio id="adminMusicAudio"></audio>
+    </div>
+
+    <button onclick="adminLogout()">Logout</button>
+</div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
