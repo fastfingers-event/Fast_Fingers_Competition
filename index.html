@@ -122,53 +122,33 @@
         Clear All Results
     </button>
 
-    <!-- Admin Music Control -->
-    <div class="admin-music">
+   
+<!-- Admin Music Control -->
+<div class="admin-music">
 
-        <h2>🎵 Admin Music Control</h2>
+    <h2>🎵 Admin Music Control</h2>
 
-        <h3>Upload 5 Songs</h3>
+    <h3>Select Background Song</h3>
 
-        <label>Song 1</label>
-        <input type="file" accept="audio/*"
-               onchange="loadAdminSong(1, this)">
+    <select id="adminSongSelect">
+        <option value="">Select Song</option>
+        <option value="song%201.mp3">Song 1</option>
+        <option value="song%202.mp3">Song 2</option>
+        <option value="song%203.mp3">Song 3</option>
+        <option value="song%204.mp3">Song 4</option>
+        <option value="song%205.mp3">Song 5</option>
+    </select>
 
-        <label>Song 2</label>
-        <input type="file" accept="audio/*"
-               onchange="loadAdminSong(2, this)">
+    <button onclick="playSelectedSong()">▶ Play</button>
+    <button onclick="pauseSelectedSong()">⏸ Pause</button>
+    <button onclick="stopSelectedSong()">⏹ Stop</button>
 
-        <label>Song 3</label>
-        <input type="file" accept="audio/*"
-               onchange="loadAdminSong(3, this)">
+    <audio id="adminMusicAudio" loop></audio>
 
-        <label>Song 4</label>
-        <input type="file" accept="audio/*"
-               onchange="loadAdminSong(4, this)">
+    <p id="adminMusicStatus">No song selected</p>
 
-        <label>Song 5</label>
-        <input type="file" accept="audio/*"
-               onchange="loadAdminSong(5, this)">
+</div>
 
-        <hr>
-
-        <h3>Play Any Song in Any Round</h3>
-
-        <select id="adminSongSelect">
-            <option value="1">Song 1</option>
-            <option value="2">Song 2</option>
-            <option value="3">Song 3</option>
-            <option value="4">Song 4</option>
-            <option value="5">Song 5</option>
-        </select>
-
-        <button onclick="playAdminSong()">▶ Play</button>
-        <button onclick="pauseAdminSong()">⏸ Pause</button>
-        <button onclick="stopAdminSong()">⏹ Stop</button>
-
-        <p id="adminMusicStatus">No song selected</p>
-
-        <audio id="adminMusicAudio"></audio>
-    </div>
 
     <button onclick="adminLogout()">Logout</button>
 </div>
