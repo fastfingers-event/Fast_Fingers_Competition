@@ -363,3 +363,60 @@ function stopAdminSong() {
     document.getElementById("adminMusicStatus").innerText =
         "Music Stopped";
 }
+
+function playSelectedSong() {
+  const song = document.getElementById("adminSongSelect").value;
+  const music = document.getElementById("backgroundMusic");
+
+  if (!song) {
+    alert("Please select a song");
+    return;
+  }
+
+  music.src = song;
+  music.play();
+}
+
+function stopMusic() {
+  const music = document.getElementById("backgroundMusic");
+  music.pause();
+  music.currentTime = 0;
+}
+
+const music = document.getElementById("adminMusicAudio");
+const songSelect = document.getElementById("adminSongSelect");
+
+function playSelectedSong() {
+
+    const song = songSelect.value;
+
+    if (!song) {
+        alert("Please select a song first!");
+        return;
+    }
+
+    music.src = song;
+    music.load();
+
+    music.play()
+        .then(() => {
+            document.getElementById("adminMusicStatus").innerText =
+                "Playing: " + songSelect.options[songSelect.selectedIndex].text;
+        })
+        .catch(error => {
+            document.getElementById("adminMusicStatus").innerText =
+                "Music could not play. Check song file path.";
+            console.error(error);
+        });
+}
+
+function pauseSelectedSong() {
+    music.pause();
+    document.getElementById("adminMusicStatus").innerText = "Music Paused";
+}
+
+function stopSelectedSong() {
+    music.pause();
+    music.currentTime = 0;
+    document.getElementById("adminMusicStatus").innerText = "Music Stopped";
+}
