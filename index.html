@@ -1,148 +1,203 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fast Fingers | Typing Competition</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Fingers | Typing Competition</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="hero">
+
+<header class="hero">
     <div class="hero-tag">✦ SPEED • FOCUS • ACCURACY ✦</div>
     <h1>FAST <span>FINGERS</span></h1>
     <p class="subtitle">The Ultimate Typing Competition</p>
-  </header>
+</header>
 
-  <main class="container">
+<main class="container">
+
     <section class="participant-section">
-      <div class="section-heading">
-        <span class="step">01</span>
-        <div><h2>Participant Details</h2><p>Enter your details before starting the challenge.</p></div>
-      </div>
-      <div class="form-grid">
-        <label>Participant Name
-          <input type="text" id="participant" placeholder="Enter your name" autocomplete="name">
-        </label>
-        <label>Participant ID
-          <input type="text" id="participantID" placeholder="Enter your ID">
-        </label>
-        <label>College
-<input type="text" id="college"
-placeholder="Enter College Name">
-</label>
+        <div class="section-heading">
+            <span class="step">01</span>
+            <div>
+                <h2>Participant Details</h2>
+                <p>Enter your details before starting the challenge.</p>
+            </div>
+        </div>
 
-<label>Batch Number
-<input type="text" id="batch"
-placeholder="Enter Batch Number">
-</label>
+        <div class="form-grid">
+            <label>Participant Name
+                <input type="text" id="participant"
+                       placeholder="Enter your name">
+            </label>
 
-<label>PC Number
-<input type="text" id="pcNumber"
-placeholder="Enter PC Number">
-</label>
-        <label>Select Round
-          <select id="round">
-            <option value="Qualifier">Qualifier Round</option>
-            <option value="Semi-Final">Semi-Final</option>
-            <option value="Final">Final Round</option>
-          </select>
-        </label>
-        <label>Select Passage
-          <select id="passageSelect">
-            <option value="0">Passage 1 — Success</option>
-            <option value="1">Passage 2 — Technology</option>
-            <option value="2">Passage 3 — Teamwork</option>
-          </select>
-        </label>
-      </div>
+            <label>Participant ID
+                <input type="text" id="participantID"
+                       placeholder="Enter your ID">
+            </label>
+
+            <label>Select Round
+                <select id="round">
+                    <option value="Qualifier">Qualifier Round</option>
+                    <option value="Semi-Final">Semi-Final</option>
+                    <option value="Final">Final Round</option>
+                </select>
+            </label>
+
+            <label>Select Passage
+                <select id="passageSelect">
+                    <option value="0">Passage 1 — Success</option>
+                    <option value="1">Passage 2 — Technology</option>
+                    <option value="2">Passage 3 — Teamwork</option>
+                </select>
+            </label>
+        </div>
     </section>
 
     <section class="challenge-section">
-      <div class="section-heading">
-        <span class="step">02</span>
-        <div><h2>Typing Challenge</h2><p>Type the passage carefully before the timer ends.</p></div>
-      </div>
-      <div class="timer-panel">
-        <span class="timer-label">TIME REMAINING</span>
-        <div id="timer" aria-live="polite">02:00</div>
-      </div>
-      <article class="passage-card">
-        <div class="passage-label">YOUR PASSAGE</div>
-        <h3 id="passageTitle"></h3>
-        <p id="passage"></p>
-      </article>
-      <label class="typing-label" for="typingArea">TYPE HERE</label>
-      <textarea id="typingArea" placeholder="Your typing will begin here after you click Start Competition..." disabled spellcheck="false"></textarea>
-      <div class="stats-grid">
-        <div class="stat-card"><span>Typing Speed</span><strong id="speed">0</strong><small>Words per minute</small></div>
-        <div class="stat-card"><span>Accuracy</span><strong id="accuracy">0%</strong><small>Correct characters</small></div>
-        <div class="stat-card"><span>Characters Typed</span><strong id="characters">0</strong><small>Total characters</small></div>
-      </div>
-      <div class="button-row">
-        <button class="btn btn-primary" id="startBtn" onclick="startTest()">Start Competition</button>
-        <button class="btn btn-secondary" onclick="finishTest()">Finish Test</button>
-        <button class="btn btn-light" onclick="nextParticipant()">Next Participant</button>
-      </div>
-      <p id="testMessage" class="message" aria-live="polite">Ready when you are. Good luck!</p>
+        <div class="section-heading">
+            <span class="step">02</span>
+            <div>
+                <h2>Typing Challenge</h2>
+                <p>Type the passage carefully before the timer ends.</p>
+            </div>
+        </div>
+
+        <div class="timer-panel">
+            <span class="timer-label">TIME REMAINING</span>
+            <div id="timer">02:00</div>
+        </div>
+
+        <article class="passage-card">
+            <div class="passage-label">YOUR PASSAGE</div>
+            <h3 id="passageTitle"></h3>
+            <p id="passage"></p>
+        </article>
+
+        <label class="typing-label" for="typingArea">
+            TYPE HERE
+        </label>
+
+        <textarea id="typingArea"
+            placeholder="Your typing will begin here after you click Start Competition..."
+            disabled spellcheck="false"></textarea>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Typing Speed</span>
+                <strong id="speed">0</strong>
+                <small>Words per minute</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Accuracy</span>
+                <strong id="accuracy">0%</strong>
+                <small>Correct characters</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Characters Typed</span>
+                <strong id="characters">0</strong>
+                <small>Total characters</small>
+            </div>
+        </div>
+
+        <div class="button-row">
+            <button class="btn btn-primary"
+                onclick="startTest()">
+                Start Competition
+            </button>
+
+            <button class="btn btn-secondary"
+                onclick="finishTest()">
+                Finish Test
+            </button>
+
+            <button class="btn btn-light"
+                onclick="nextParticipant()">
+                Next Participant
+            </button>
+        </div>
+
+        <p id="testMessage" class="message">
+            Ready when you are. Good luck!
+        </p>
     </section>
 
     <section class="export-section">
-      <div><h2>Competition Records</h2><p>Download the completed participant results as a CSV file.</p></div>
-      <button class="btn btn-secondary" onclick="exportResults()">Export Results</button>
+        <div>
+            <h2>Competition Records</h2>
+            <p>Download completed participant results.</p>
+        </div>
+
+        <button class="btn btn-secondary"
+            onclick="exportResults()">
+            Export Results
+        </button>
     </section>
-    <p id="syncStatus">
-Checking connection...
-</p>
 
     <section class="admin-section">
-      <div class="section-heading">
-        <span class="step">03</span>
-        <section class="leaderboard-section">
-<h2>Competition Leaderboard</h2>
-
-<div style="overflow-x:auto">
-<table>
-<thead>
-<tr>
-<th>Rank</th>
-<th>ID</th>
-<th>Name</th>
-<th>College</th>
-<th>Batch</th>
-<th>PC</th>
-<th>Round</th>
-<th>WPM</th>
-<th>Accuracy</th>
-</tr>
-</thead>
-
-<tbody id="leaderboardBody">
-<tr>
-<td colspan="9">No results yet.</td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-        <div><h2>Admin Area</h2><p>View competition totals and manage saved results.</p></div>
-      </div>
-      <div class="admin-panel" id="loginBox">
-        <label>Admin Username<input type="text" id="adminUsername" placeholder="Enter username"></label>
-        <label>Admin Password<input type="password" id="adminPassword" placeholder="Enter password"></label>
-        <button class="btn btn-primary" onclick="adminLogin()">Admin Login</button>
-        <p id="loginMessage" class="message" aria-live="polite"></p>
-      </div>
-      <div class="admin-panel" id="adminPanel" style="display:none;">
-        <div class="admin-stats">
-          <div class="stat-card"><span>Total Participants</span><strong id="totalParticipants">0</strong></div>
-          <div class="stat-card"><span>Highest WPM</span><strong id="highestWPM">0</strong></div>
+        <div class="section-heading">
+            <span class="step">03</span>
+            <div>
+                <h2>Admin Area</h2>
+                <p>Manage competition results.</p>
+            </div>
         </div>
-        <button class="btn btn-danger" onclick="clearResults()">Clear All Results</button>
-        <button class="btn btn-light" onclick="adminLogout()">Logout</button>
-      </div>
+
+        <div class="admin-panel" id="loginBox">
+            <label>Admin Username
+                <input type="text" id="adminUsername"
+                    placeholder="Enter username">
+            </label>
+
+            <label>Admin Password
+                <input type="password" id="adminPassword"
+                    placeholder="Enter password">
+            </label>
+
+            <button class="btn btn-primary"
+                onclick="adminLogin()">
+                Admin Login
+            </button>
+
+            <p id="loginMessage"></p>
+        </div>
+
+        <div class="admin-panel" id="adminPanel"
+             style="display:none;">
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <span>Total Participants</span>
+                    <strong id="totalParticipants">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Highest WPM</span>
+                    <strong id="highestWPM">0</strong>
+                </div>
+            </div>
+
+            <button class="btn btn-danger"
+                onclick="clearResults()">
+                Clear All Results
+            </button>
+
+            <button class="btn btn-light"
+                onclick="adminLogout()">
+                Logout
+            </button>
+        </div>
     </section>
-  </main>
-  <footer>FAST FINGERS <span>•</span> Practice makes progress.</footer>
-  <script src="script.js"></script>
+
+</main>
+
+<footer>
+    FAST FINGERS • Practice makes progress.
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
