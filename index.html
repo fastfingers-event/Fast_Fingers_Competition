@@ -26,6 +26,20 @@
         <label>Participant ID
           <input type="text" id="participantID" placeholder="Enter your ID">
         </label>
+        <label>College
+<input type="text" id="college"
+placeholder="Enter College Name">
+</label>
+
+<label>Batch Number
+<input type="text" id="batch"
+placeholder="Enter Batch Number">
+</label>
+
+<label>PC Number
+<input type="text" id="pcNumber"
+placeholder="Enter PC Number">
+</label>
         <label>Select Round
           <select id="round">
             <option value="Qualifier">Qualifier Round</option>
@@ -76,10 +90,40 @@
       <div><h2>Competition Records</h2><p>Download the completed participant results as a CSV file.</p></div>
       <button class="btn btn-secondary" onclick="exportResults()">Export Results</button>
     </section>
+    <p id="syncStatus">
+Checking connection...
+</p>
 
     <section class="admin-section">
       <div class="section-heading">
         <span class="step">03</span>
+        <section class="leaderboard-section">
+<h2>Competition Leaderboard</h2>
+
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>ID</th>
+<th>Name</th>
+<th>College</th>
+<th>Batch</th>
+<th>PC</th>
+<th>Round</th>
+<th>WPM</th>
+<th>Accuracy</th>
+</tr>
+</thead>
+
+<tbody id="leaderboardBody">
+<tr>
+<td colspan="9">No results yet.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
         <div><h2>Admin Area</h2><p>View competition totals and manage saved results.</p></div>
       </div>
       <div class="admin-panel" id="loginBox">
