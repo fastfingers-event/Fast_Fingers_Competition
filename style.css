@@ -106,3 +106,24 @@ footer span { color: var(--purple); padding: 0 5px; }
   .button-row .btn { flex: 1 1 100%; }
   .timer-panel { padding: 14px 17px; }
 }
+
+/* Registration form and shared leaderboard additions */
+.form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.leaderboard-section {
+  background: var(--card);
+  border: 1px solid rgba(226,231,245,.9);
+  border-radius: 24px;
+  padding: clamp(20px, 4vw, 34px);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+#leaderboardTable { width: 100%; border-collapse: collapse; min-width: 850px; font-size: 12px; }
+#leaderboardTable th, #leaderboardTable td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+#leaderboardTable th { color: #fff; background: #343078; font-weight: 700; }
+#leaderboardTable tbody tr:nth-child(even) { background: #f7f8ff; }
+#leaderboardTable tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 620px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .leaderboard-section { padding: 19px; border-radius: 19px; }
+}
